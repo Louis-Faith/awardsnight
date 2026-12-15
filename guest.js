@@ -211,7 +211,7 @@ createFrameBtn?.addEventListener('click',async()=>{
 // Cinematic highlights slideshow: starts with the supplied 2025 memories and adds live guest photos.
 (()=>{
  const img=document.getElementById('highlightImage');if(!img)return;
- const assets=Array.from({length:11},(_,i)=>({url:`assets/memory-${String(i+1).padStart(2,'0')}.jpg`,caption:'2025 — Moments to remember',source:'2025 MEMORIES'}));
+ const assets=Array.from({length:22},(_,i)=>({url:`assets/memory-${String(i+1).padStart(2,'0')}.jpg`,caption:'2025 — Moments to remember',source:'2025 MEMORIES'}));
  let slides=[...assets],index=0,playing=true,timer=null,lastIds='';
  const caption=document.getElementById('highlightCaption'),counter=document.getElementById('highlightCounter'),source=document.getElementById('highlightSource'),play=document.getElementById('highlightPlay');
  function show(){const item=slides[index];if(!item)return;img.classList.add('changing');const next=new Image();next.onload=()=>{img.src=item.url;caption.textContent=item.caption||'A moment from the celebration';counter.textContent=`${String(index+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;source.textContent=item.source||'EVENT HIGHLIGHTS';img.classList.remove('changing')};next.onerror=()=>img.classList.remove('changing');next.src=item.url}

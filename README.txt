@@ -72,7 +72,7 @@ UPDATED GOLD & BLACK LOGO FRAME — AUTOMATIC ORIENTATION
 
 2025 / 2026 MEMORY COLLECTIONS
 - The homepage now keeps the 2025 archive separate from the 2026 memories collection.
-- The supplied stage photograph has been added as assets/memory-11.jpg in the 2025 gallery and slideshow.
+- The 2025 archive now includes all 22 photographs in assets/memory-01.jpg through assets/memory-22.jpg. All 22 appear in the 2025 gallery and cinematic highlights slideshow.
 - The dedicated 2026 section loads current event uploads from award_photos and refreshes every 12 seconds.
-- The 2025 recap film is available at assets/2025-memories-film.mp4 and is embedded in the 2025 section. It uses the supplied “Sparkles – Hands Up” audio as its background soundtrack.
+- The 2025 recap film at assets/2025-memories-film.mp4 includes 28 photographs (the original 22 plus six additional images), keeps portrait and landscape photographs fully visible without cropping, retains the existing title and end cards and original soundtrack, and runs for approximately 1 minute 41 seconds at 1600 × 900. The MP4 is approximately 20.7 MB to stay below the 25 MB GitHub target.
 - Upload the complete updated folder so the new video and memory image assets are hosted alongside index.html.
