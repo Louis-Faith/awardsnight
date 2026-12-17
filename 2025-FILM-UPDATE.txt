@@ -6,3 +6,8 @@
 - The updated film is approximately 1 minute 41 seconds, 1600 x 900 (16:9), and approximately 20.7 MB (under GitHub's 25 MB target).
 - The video remains at the same path: assets/2025-memories-film.mp4. No website video-link changes are needed.
 - Replace the previous deployed website folder with this complete updated folder.
+
+LIVE PHOTO WALL REDESIGN
+- Reworked projection.html live display into a hero-led cinematic wall: one large featured photo with four supporting photos per scene.
+- Portrait uploads remain fully visible; a soft blurred enlargement fills the surrounding frame instead of leaving empty bars or cropping the original.
+- Live wall scenes rotate through all available uploads every 9 seconds and continue to refresh from Supabase.

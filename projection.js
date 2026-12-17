@@ -20,7 +20,7 @@ let allRows = [];
 let pageIndex = 0;
 let lastSignature = '';
 let pageTimer = null;
-const PHOTOS_PER_PAGE = 9;
+const PHOTOS_PER_PAGE = 6;
 
 function renderPage() {
   const pageCount = Math.max(1, Math.ceil(allRows.length / PHOTOS_PER_PAGE));
@@ -36,7 +36,17 @@ function renderPage() {
     card.dataset.photoId = String(row.id ?? url);
     card.style.animationDelay = `${Math.min(index * 75, 500)}ms`;
 
+    // Soft, enlarged backdrop fills the frame while the original photo remains
+    // fully visible in front (especially important for portrait uploads).
+    const backdrop = document.createElement('img');
+    backdrop.className = 'photo-backdrop';
+    backdrop.src = url;
+    backdrop.alt = '';
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.loading = 'eager';
+
     const img = document.createElement('img');
+    img.className = 'photo-foreground';
     img.src = url;
     img.alt = 'Guest event photograph';
     img.loading = 'eager';
@@ -48,7 +58,7 @@ function renderPage() {
     const name = document.createElement('figcaption');
     name.className = 'photo-name';
     name.textContent = (row.guest_name || '').trim();
-    card.append(img, name);
+    card.append(backdrop, img, name);
     fragment.appendChild(card);
   });
 
