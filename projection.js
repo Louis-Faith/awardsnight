@@ -19,6 +19,7 @@ function showMessage(message) {
 let allRows = [];
 let pageIndex = 0;
 let lastSignature = '';
+let renderedSignature = null;
 let pageTimer = null;
 const PHOTOS_PER_PAGE = 6;
 
@@ -32,7 +33,7 @@ function renderPage() {
     const url = row.public_url || row.photo_url;
     if (!url) return;
     const card = document.createElement('figure');
-    card.className = `photo-card${index === 0 ? ' photo-featured' : ''} photo-enter`;
+    card.className = `photo-card photo-enter`;
     card.dataset.photoId = String(row.id ?? url);
     card.style.animationDelay = `${Math.min(index * 75, 500)}ms`;
 
@@ -50,6 +51,9 @@ function renderPage() {
     img.src = url;
     img.alt = 'Guest event photograph';
     img.loading = 'eager';
+    img.onload = () => {
+      if (img.naturalWidth > img.naturalHeight) card.classList.add('landscape-upload');
+    };
     img.onerror = () => {
       console.error('Could not load event photo:', url);
       card.classList.add('photo-unavailable');
@@ -98,7 +102,7 @@ async function load() {
       lastSignature = signature;
       pageIndex = 0;
     }
-    render(rows);
+    if (signature !== renderedSignature) { render(rows); renderedSignature = signature; }
   } catch (error) {
     console.error('Live gallery refresh failed:', error);
     showMessage('Could not load the live gallery: ' + (error.message || 'Check Supabase access and internet connection.'));
@@ -114,7 +118,7 @@ document.getElementById('fullscreen')?.addEventListener('click', () => {
 });
 refreshButton?.addEventListener('click', load);
 
-// Rotate through the live gallery in cinematic 9-photo scenes.
+// Rotate through the live gallery in cinematic 6-photo scenes.
 pageTimer = window.setInterval(() => {
   const pageCount = Math.ceil(allRows.length / PHOTOS_PER_PAGE);
   if (pageCount > 1) {

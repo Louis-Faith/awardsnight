@@ -218,3 +218,118 @@
   .cinematic-grid .photo-card .photo-backdrop { display:none; }
   .cinematic-grid .photo-card .photo-foreground { object-fit:contain; }
 }
+
+/* LED wall: six equal photos, three across and two down. */
+@media (min-width: 761px) {
+  .screen-body { height:100vh; height:100dvh; overflow:hidden; }
+  .wall-stage { flex:1 1 0; min-height:0; height:auto; max-width:none; }
+  .screen-grid.cinematic-grid {
+    display:grid; width:100%; height:100%; padding:0;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    grid-auto-rows:minmax(0,1fr); gap:12px;
+  }
+  .screen-grid.cinematic-grid .photo-card {
+    grid-column:auto; grid-row:auto; min-width:0; min-height:0;
+  }
+  .screen-grid.cinematic-grid .photo-card .photo-foreground {
+    object-fit:contain; padding:8px;
+  }
+}
+
+/* Nine-photo live wall: three across, three down. */
+.screen-grid.cinematic-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr)); gap:10px;
+}
+.screen-grid.cinematic-grid .photo-card { grid-column:auto; grid-row:auto; min-width:0; min-height:0; }
+@media (max-width:760px) {
+  .screen-grid.cinematic-grid { height:auto; grid-template-rows:repeat(3,minmax(0,1fr)); gap:5px; }
+  .screen-grid.cinematic-grid .photo-card { aspect-ratio:16/9; }
+}
+
+/* Portrait-only live wall: nine equal vertical frames in three rows.
+   Landscape originals are fitted inside the vertical frame, with a blurred
+   duplicate behind them. No original photo is stretched or cropped. */
+.screen-grid.cinematic-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr)); grid-auto-rows:unset;
+  justify-items:center; align-items:center; gap:10px; padding:0;
+}
+.screen-grid.cinematic-grid .photo-card {
+  grid-column:auto; grid-row:auto; width:auto; height:100%;
+  max-width:100%; aspect-ratio:3/4; min-width:0; min-height:0;
+  position:relative; overflow:hidden; isolation:isolate;
+  border:2px solid #d9bd7c; border-radius:8px; background:#101a2b;
+}
+.screen-grid.cinematic-grid .photo-card .photo-backdrop {
+  display:block; position:absolute; inset:-12px; width:calc(100% + 24px);
+  height:calc(100% + 24px); object-fit:cover; padding:0; border:0;
+  filter:blur(14px) brightness(.55) saturate(1.15); opacity:1;
+  transform:scale(1.05); animation:none; box-shadow:none; background:none;
+}
+.screen-grid.cinematic-grid .photo-card .photo-foreground {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  object-position:center; padding:0; border:0; border-radius:0;
+  background:transparent; animation:none; transform:none; box-shadow:none;
+}
+.screen-grid.cinematic-grid .photo-card .photo-name { z-index:2; }
+@media (min-width:761px) {
+  .screen-body { height:100vh; height:100dvh; overflow:hidden; }
+  .wall-stage { flex:1 1 0; min-height:0; height:auto; max-width:none; }
+  .screen-grid.cinematic-grid { height:100%; }
+}
+@media (max-width:760px) {
+  .screen-grid.cinematic-grid { height:auto; grid-template-rows:none; grid-auto-rows:auto; gap:6px; }
+  .screen-grid.cinematic-grid .photo-card { width:100%; height:auto; aspect-ratio:3/4; }
+}
+
+/* Large LED presentation: three portrait photographs in a single row. */
+.screen-grid.cinematic-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr); grid-auto-rows:unset;
+  justify-items:center; align-items:center; gap:clamp(8px,1.2vw,22px);
+}
+.screen-grid.cinematic-grid .photo-card {
+  width:auto; height:100%; max-width:100%; max-height:100%; aspect-ratio:3/4;
+  margin:0; box-sizing:border-box;
+}
+.screen-grid.cinematic-grid .photo-card.landscape-upload .photo-foreground {
+  object-fit:cover; object-position:center;
+}
+@media (min-width:761px) {
+  .wall-stage { display:flex; align-items:stretch; justify-content:center; }
+  .screen-grid.cinematic-grid { width:100%; height:100%; min-height:0; }
+}
+@media (max-width:760px) {
+  .screen-grid.cinematic-grid { height:auto; grid-template-rows:auto; gap:6px; }
+  .screen-grid.cinematic-grid .photo-card { width:100%; height:auto; }
+}
+
+/* Six-photo LED wall: 3 columns x 2 rows, edge-to-edge presentation. */
+.screen-body .screen-grid.cinematic-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr)); grid-auto-rows:unset;
+  gap:8px; align-items:stretch; justify-items:stretch; padding:0;
+}
+.screen-body .screen-grid.cinematic-grid .photo-card {
+  width:100%; height:100%; max-width:none; max-height:none; aspect-ratio:auto;
+  margin:0; min-width:0; min-height:0; border-radius:6px;
+}
+.screen-body .screen-grid.cinematic-grid .photo-card .photo-foreground {
+  object-fit:contain; object-position:center; padding:0;
+}
+.screen-body .screen-grid.cinematic-grid .photo-card.landscape-upload .photo-foreground {
+  object-fit:cover; object-position:center;
+}
+@media (min-width:761px) {
+  .screen-body .wall-header {padding:4px 12px 3px;}
+  .screen-body .wall-header h1 {font-size:clamp(24px,2.6vw,42px); margin:2px 0;}
+  .screen-body .wall-header::after {margin:4px auto 0;}
+  .screen-body .wall-stage {padding:0 8px 4px;}
+  .screen-body .wall-footer {padding:3px 8px;}
+}
+@media (max-width:760px) {
+  .screen-body .screen-grid.cinematic-grid {height:auto; grid-template-rows:repeat(2,auto);}
+  .screen-body .screen-grid.cinematic-grid .photo-card {height:auto; aspect-ratio:4/3;}
+}
